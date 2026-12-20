@@ -1,4 +1,4 @@
-# Pham Bao Ngoc — Business Analyst Portfolio
+# Pham Bao Ngoc - Business Analyst Portfolio
 
 Trang portfolio cá nhân tổng hợp các dự án phân tích nghiệp vụ, thiết kế hệ thống, cải tiến quy trình và phân tích dữ liệu thương mại điện tử của **Pham Bao Ngoc** (sinh viên năm 3 ngành Thương mại điện tử, UEH).
 
