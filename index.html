@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pham Bao Ngoc — Business Analyst Portfolio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --green-bg: #f0fdf4;
+      --green-text: #166534;
+      --amber-bg: #fffbeb;
+      --amber-text: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Layout */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    /* Hero */
+    header {
+      text-align: center;
+      padding: 44px 16px 36px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    header p.subtitle {
+      font-size: 1.08rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .contact-strip {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    header p.bio {
+      max-width: 680px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      margin-top: 48px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    /* Education */
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .edu-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .edu-meta {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .gpa-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .course-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .course-tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .skill-group h3 {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Project Cards */
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-green {
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    .badge-amber {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+
+    .project-card h3 {
+      font-size: 1.42rem;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .project-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .project-brief {
+      background: var(--bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .stat-box span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .sub-heading {
+      font-size: 0.98rem;
+      margin: 18px 0 10px;
+      color: var(--text);
+    }
+
+    .contrib-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .contrib-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contrib-item h4 {
+      font-size: 0.93rem;
+      margin-bottom: 4px;
+    }
+
+    .contrib-item p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .inline-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .inline-evidence {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .inline-evidence:hover {
+      text-decoration: underline;
+    }
+
+    .cta-row {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footnote {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 12px;
+    }
+
+    /* Credentials & Awards */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .info-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-list li {
+      font-size: 0.9rem;
+    }
+
+    .info-list strong {
+      display: block;
+      color: var(--text);
+    }
+
+    .info-list span {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .project-card {
+        padding: 20px 16px;
+      }
+      .edu-card {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#top" class="brand">Pham Bao Ngoc • BA Portfolio</a>
+      <div class="nav-links">
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#credentials">Awards &amp; Certs</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" id="top">
+    <!-- Hero -->
+    <header>
+      <span class="eyebrow">Business Analyst Intern Candidate</span>
+      <h1>Pham Bao Ngoc</h1>
+      <p class="subtitle">E-commerce Systems Analysis • Business Process Improvement • Data Analytics</p>
+      <p class="contact-strip">Vuon Lai, Ho Chi Minh City &nbsp;|&nbsp; 0965 768 585 &nbsp;|&nbsp; ngocpham0212.workspace@gmail.com</p>
+      <p class="bio">
+        Third-year E-commerce student at University of Economics Ho Chi Minh City (UEH) with a foundation in business analysis, system analysis, and business process modeling. Experienced in applying BPMN, UML, ERD, and Visual Paradigm through academic projects focused on business process improvement and e-commerce system analysis.
+      </p>
+      <div class="btn-group">
+        <a href="mailto:ngocpham0212.workspace@gmail.com" class="btn btn-primary">Contact via Email</a>
+        <a href="https://linkedin.com/in/bao-ngoc-pham-b59a76286/" target="_blank" class="btn btn-secondary">LinkedIn</a>
+        <a href="https://drive.google.com/drive/folders/1Iby-wYoituQrneUWUH8QzzjBFCjAdzmx?usp=drive_link" target="_blank" class="btn btn-secondary">All Evidence (Drive)</a>
+        <a href="PhamBaoNgoc_BA_Resume.pdf" target="_blank" class="btn btn-secondary">Download CV (PDF)</a>
+      </div>
+    </header>
+
+    <!-- Education -->
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <div class="edu-card">
+        <div>
+          <h3>University of Economics Ho Chi Minh City (UEH)</h3>
+          <p class="edu-meta">Bachelor of E-commerce (3rd Year) &nbsp;|&nbsp; 2024 – 2027</p>
+          <div class="course-list">
+            <span class="course-tag">Business Analysis (B+)</span>
+            <span class="course-tag">Systems Analysis &amp; Design (A)</span>
+            <span class="course-tag">Database Fundamentals (A+)</span>
+            <span class="course-tag">Programming Fundamentals (A+)</span>
+          </div>
+        </div>
+        <div class="gpa-badge">GPA: 3.88 / 4.0 (8.85 / 10.0)</div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2 class="section-title">Skills &amp; Tools</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Business &amp; Product</h3>
+          <div class="tag-list">
+            <span class="tag">Business Analysis</span>
+            <span class="tag">Requirements Analysis</span>
+            <span class="tag">Process Modeling (BPMN, UML)</span>
+            <span class="tag">Data Modeling (ERD)</span>
+            <span class="tag">Funnel &amp; Cohort Analysis</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Data &amp; BI Tools</h3>
+          <div class="tag-list">
+            <span class="tag">SQL</span>
+            <span class="tag">Excel (Pivot Tables, XLOOKUP, Data Cleaning)</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">Google Sheets</span>
+            <span class="tag">Looker Studio</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>System, Design &amp; AI Tools</h3>
+          <div class="tag-list">
+            <span class="tag">Visual Paradigm</span>
+            <span class="tag">Draw.io</span>
+            <span class="tag">Jira &amp; Notion</span>
+            <span class="tag">MS Office &amp; Canva</span>
+            <span class="tag">ChatGPT / Claude / Gemini</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2 class="section-title">Featured Projects</h2>
+
+      <!-- PROJECT 1: GRIMM DC -->
+      <article class="project-card" id="grimm-dc">
+        <div class="badge-row">
+          <span class="badge">Project #1</span>
+          <span class="badge badge-green">System Analysis &amp; Design</span>
+        </div>
+        <h3>System Analysis &amp; Design for Grimm DC E-commerce Platform</h3>
+        <p class="project-meta">
+          <strong>Role:</strong> Business Analyst (Member) &nbsp;|&nbsp;
+          <strong>Type:</strong> Academic Team Project &nbsp;|&nbsp;
+          <strong>Timeline:</strong> 03/2026 – 06/2026
+        </p>
+
+        <div class="project-brief">
+          Assessed the current customer journey for <strong>Grimm DC</strong> (grimmdc.com) on Haravan and identified 4 key bottlenecks—manual bank transfer reconciliation, lack of real-time support, a 5–7 day inbox-based return/exchange process, and missing customer reviews—proposing a scalable e-commerce architecture with automated payment gateways (<strong>VNPay/MoMo</strong>), live chat, and an online <strong>RMA ticketing workflow</strong>.
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <strong>11</strong>
+            <span>Functional Modules / Decomposed Use Cases</span>
+          </div>
+          <div class="stat-box">
+            <strong>30</strong>
+            <span>Activity &amp; Sequence Diagrams</span>
+          </div>
+          <div class="stat-box">
+            <strong>16</strong>
+            <span>Normalized SQL Entities / Tables</span>
+          </div>
+          <div class="stat-box">
+            <strong>34</strong>
+            <span>Data Integrity Constraints</span>
+          </div>
+        </div>
+
+        <h4 class="sub-heading">Key Contributions</h4>
+        <div class="contrib-grid">
+          <div class="contrib-item">
+            <div>
+              <h4>User Research &amp; Requirements</h4>
+              <p>Conducted a structured customer interview (16 questions across 5 themes) and co-developed specifications covering 11 functional modules, 30 functional requirements, and 10 non-functional requirements.</p>
+            </div>
+            <div class="inline-links">
+              <a href="THAY_LINK_GRIMM_INTERVIEW" target="_blank" class="inline-evidence">Customer Interview (PNG) →</a>
+            </div>
+          </div>
+
+          <div class="contrib-item">
+            <div>
+              <h4>Functional &amp; Process Modeling</h4>
+              <p>Designed the overarching Use Case diagram, 11 decomposed Use Case diagrams, and 30 Activity diagrams in Visual Paradigm across 4 actors (Guest, Customer, CSKH, Admin) and payment gateways.</p>
+            </div>
+            <div class="inline-links">
+              <a href="THAY_LINK_GRIMM_USECASE" target="_blank" class="inline-evidence">Use Case Overview (JPG) →</a>
+              <a href="THAY_LINK_GRIMM_ACTIVITY" target="_blank" class="inline-evidence">Activity Diagrams →</a>
+            </div>
+          </div>
+
+          <div class="contrib-item">
+            <div>
+              <h4>Database Design &amp; Data Integrity</h4>
+              <p>Authored SQL DDL scripts for a 16-table normalized relational schema and established 34 formal data integrity constraints (Unique, Referential Integrity, and CRUD impact matrices).</p>
+            </div>
+            <div class="inline-links">
+              <a href="THAY_LINK_GRIMM_DATABASE" target="_blank" class="inline-evidence">Database Design Folder →</a>
+            </div>
+          </div>
+
+          <div class="contrib-item">
+            <div>
+              <h4>Cross-Artifact Quality Review</h4>
+              <p>Reviewed and provided technical feedback on 30 Sequence diagrams to ensure strict alignment between system interactions, Use Case logic, and database tables.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a href="THAY_LINK_GRIMM_FULL_FOLDER" target="_blank" class="btn btn-primary">Open Full Grimm DC Folder (Drive) →</a>
+        </div>
+      </article>
+
+      <!-- PROJECT 2: VNTT -->
+      <article class="project-card" id="vntt">
+        <div class="badge-row">
+          <span class="badge">Project #2</span>
+          <span class="badge badge-amber">Team Leader</span>
+          <span class="badge badge-green">Business Process Improvement</span>
+        </div>
+        <h3>Business Process Improvement for VNTT Complaint Management</h3>
+        <p class="project-meta">
+          <strong>Role:</strong> Team Leader &nbsp;|&nbsp;
+          <strong>Type:</strong> Academic Team Project &nbsp;|&nbsp;
+          <strong>Timeline:</strong> 03/2026 – 05/2026
+        </p>
+
+        <div class="project-brief">
+          Led the analysis of VNTT's AS-IS complaint handling workflow to diagnose operational bottlenecks and SLA delays, and proposed a digital complaint management system to streamline tracking and resolution.
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <strong>1 + 7</strong>
+            <span>BPMN Main &amp; Sub-Processes</span>
+          </div>
+          <div class="stat-box">
+            <strong>20+</strong>
+            <span>Functional Requirements</span>
+          </div>
+          <div class="stat-box">
+            <strong>3</strong>
+            <span>Core Spec Modules</span>
+          </div>
+        </div>
+
+        <h4 class="sub-heading">Key Contributions</h4>
+        <div class="contrib-grid">
+          <div class="contrib-item">
+            <div>
+              <h4>AS-IS Process Modeling (BPMN)</h4>
+              <p>Analyzed the existing complaint handling process and modeled it in BPMN as 1 main process and 7 sub-processes to pinpoint bottlenecks and SLA delays.</p>
+            </div>
+            <div class="inline-links">
+              <a href="THAY_LINK_VNTT_BPMN" target="_blank" class="inline-evidence">BPMN Diagrams →</a>
+            </div>
+          </div>
+
+          <div class="contrib-item">
+            <div>
+              <h4>Requirements &amp; Use Case Specifications</h4>
+              <p>Co-defined 20+ functional requirements for the proposed digital system, developed Use Case diagrams, and wrote specifications for account, customer, and complaint management.</p>
+            </div>
+            <div class="inline-links">
+              <a href="THAY_LINK_VNTT_SPECS" target="_blank" class="inline-evidence">Use Case &amp; Specs →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a href="THAY_LINK_VNTT_FULL_FOLDER" target="_blank" class="btn btn-primary">Open Full VNTT Folder (Drive) →</a>
+        </div>
+      </article>
+
+      <!-- PROJECT 3: BÁNH TRÁNG CỦA NĂM -->
+      <article class="project-card" id="banh-trang">
+        <div class="badge-row">
+          <span class="badge">Project #3</span>
+          <span class="badge badge-green">E-commerce Ops &amp; Sales Analytics</span>
+        </div>
+        <h3>Bánh Tráng Của Năm — E-commerce Operations &amp; Sales Analytics</h3>
+        <p class="project-meta">
+          <strong>Role:</strong> Sales Operations &amp; Analyst (Member) &nbsp;|&nbsp;
+          <strong>Team:</strong> 6 members (UEH) &nbsp;|&nbsp;
+          <strong>Timeline:</strong> 10/2026 – 11/2026
+        </p>
+
+        <div class="project-brief">
+          Student-led social commerce retail project selling snacks via Facebook Fanpage, Messenger, and TikTok livestreams. Combined hands-on order/inventory operations with data cleaning, KPI tracking, and dashboard reporting to optimize promotional campaigns.
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <strong>4.05M VND</strong>
+            <span>Gross Revenue (Team)</span>
+          </div>
+          <div class="stat-box">
+            <strong>94</strong>
+            <span>Completed &amp; Tracked Orders</span>
+          </div>
+          <div class="stat-box">
+            <strong>1.75M VND</strong>
+            <span>Net Profit (Team)</span>
+          </div>
+          <div class="stat-box">
+            <strong>262 / 15</strong>
+            <span>Live Viewers / Combo Orders</span>
+          </div>
+        </div>
+
+        <h4 class="sub-heading">Key Contributions</h4>
+        <div class="contrib-grid">
+          <div class="contrib-item">
+            <div>
+              <h4>Order Data Tracking &amp; Reconciliation</h4>
+              <p>Tracked, cleaned, and structured 94 orders from Facebook and TikTok in Excel/Google Sheets, monitoring daily sales progress and supporting order-to-inventory reconciliation.</p>
+            </div>
+            <div class="inline-links">
+              <a href="THAY_LINK_BTCN_TRACKING" target="_blank" class="inline-evidence">Order &amp; Inventory Sheet →</a>
+            </div>
+          </div>
+
+          <div class="contrib-item">
+            <div>
+              <h4>BI Dashboard &amp; Reporting</h4>
+              <p>Built interactive Power BI dashboards to track revenue trends, product performance, and customer purchase behavior—helping identify top-selling SKUs and optimize campaigns (Slides 36–47).</p>
+            </div>
+            <div class="inline-links">
+              <a href="THAY_LINK_BTCN_DASHBOARD" target="_blank" class="inline-evidence">Sales Dashboard →</a>
+              <a href="THAY_LINK_BTCN_SLIDES" target="_blank" class="inline-evidence">Slides (PDF) →</a>
+            </div>
+          </div>
+
+          <div class="contrib-item">
+            <div>
+              <h4>Real-time Livestream KPI Monitoring</h4>
+              <p>Monitored live sales volume across promotional milestones during the 58-minute TikTok co-livestream, alerting the host when deal targets were reached for timely deal adjustments.</p>
+            </div>
+            <div class="inline-links">
+              <a href="THAY_LINK_BTCN_LIVE_IMG" target="_blank" class="inline-evidence">Live Evidence (PNG) →</a>
+              <a href="THAY_LINK_BTCN_LIVE_XLSX" target="_blank" class="inline-evidence">Live Order Log (XLSX) →</a>
+            </div>
+          </div>
+
+          <div class="contrib-item">
+            <div>
+              <h4>Cross-channel Order Workflow</h4>
+              <p>Supported customer communication via inbox and routed live comments into structured order records to minimize fulfillment errors.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a href="THAY_LINK_BTCN_FULL_FOLDER" target="_blank" class="btn btn-primary">Open Full Project Folder (Drive) →</a>
+        </div>
+        <p class="footnote">Note: Team-level revenue and livestream metrics are presented separately from individual operational and analytical contributions.</p>
+      </article>
+    </section>
+
+    <!-- Certifications, Awards & Languages -->
+    <section id="credentials">
+      <h2 class="section-title">Honors, Certifications &amp; Languages</h2>
+      <div class="two-col">
+        <div class="info-card">
+          <h3>Honors &amp; Awards</h3>
+          <ul class="info-list">
+            <li>
+              <strong>Prize B — Student Scientific Research Competition</strong>
+              <span>01/2026 • Co-author | Quantitative data collection &amp; statistical analysis for e-commerce research hypotheses.</span>
+            </li>
+            <li>
+              <strong>Champion of Commercial Battle 2025 — UEH</strong>
+              <span>11/2025 • Team Leader | Market sizing, customer segmentation, and financial feasibility modeling in Excel.</span>
+            </li>
+            <li>
+              <strong>UEH Academic Scholarship (3 Semesters)</strong>
+              <span>2025 – 2026 | Top academic performance in E-commerce (GPA: 3.88/4.0).</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Certifications &amp; Languages</h3>
+          <ul class="info-list">
+            <li>
+              <strong>Data Visualization and Dashboards with Excel and Cognos</strong>
+              <span>2026</span>
+            </li>
+            <li>
+              <strong>Excel for Data Analysis: Essential Skills &amp; Techniques</strong>
+              <span>2026</span>
+            </li>
+            <li>
+              <strong>Microsoft Office Specialist: Microsoft Office 2019 (MOS)</strong>
+              <span>2024</span>
+            </li>
+            <li>
+              <strong>Languages</strong>
+              <span>Vietnamese (Native) • English (Advanced — IELTS 7.0, 2023) • Mandarin Chinese (Elementary — HSK 2 in progress)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <p>
+        Let's connect:
+        <a href="mailto:ngocpham0212.workspace@gmail.com">ngocpham0212.workspace@gmail.com</a>
+        &nbsp;|&nbsp;
+        <a href="https://linkedin.com/in/bao-ngoc-pham-b59a76286/" target="_blank">LinkedIn</a>
+        &nbsp;|&nbsp;
+        <a href="https://drive.google.com/drive/folders/1Iby-wYoituQrneUWUH8QzzjBFCjAdzmx?usp=drive_link" target="_blank">Google Drive Evidence</a>
+      </p>
+      <p style="margin-top: 6px;">© 2026 Pham Bao Ngoc • Business Analyst Portfolio</p>
+    </footer>
+  </div>
+</body>
+</html>
