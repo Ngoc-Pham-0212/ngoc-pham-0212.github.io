@@ -875,3 +875,119 @@ header.hero::after { display: none; }
   .hero-content .contact-strip { overflow-wrap: anywhere; }
   .hero-actions { flex-direction: column; gap: 18px; }
 }
+
+/* Evidence cards for awards and certifications. */
+.credential-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.awards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.credential-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--card);
+  box-shadow: 0 5px 18px rgba(116, 61, 66, .055);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.credential-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--blush);
+  box-shadow: 0 12px 28px rgba(116, 61, 66, .11);
+}
+.credential-image-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  padding: 8px;
+  background: linear-gradient(135deg, var(--blush-soft), #fffaf8);
+  border-bottom: 1px solid var(--border);
+}
+.credential-image-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform .28s ease;
+}
+.credential-image-link:hover img { transform: scale(1.035); }
+.image-open-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 9px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 999px;
+  background: rgba(56, 43, 45, .78);
+  color: white;
+  font-size: .7rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.credential-image-link:hover .image-open-hint,
+.credential-image-link:focus-visible .image-open-hint { opacity: 1; transform: translateY(0); }
+.credential-copy, .award-text-card { padding: 17px 18px 19px; }
+.credential-kicker {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: var(--crimson);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.credential-card h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.credential-card p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: .83rem;
+  line-height: 1.55;
+}
+.credential-card p strong { color: var(--text); }
+.award-text-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top: 3px solid var(--pink);
+  background: linear-gradient(145deg, #fff, var(--blush-soft));
+}
+.credential-section-title { margin-top: 52px; }
+.language-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255,255,255,.8);
+}
+.language-card span {
+  flex: 1 1 200px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--blush-soft);
+  color: var(--muted);
+  font-size: .86rem;
+}
+.language-card strong { display: block; margin-bottom: 2px; color: var(--text); }
+@media (max-width: 900px) {
+  .awards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .award-text-card { min-height: 180px; }
+}
+@media (max-width: 620px) {
+  .credential-grid, .awards-grid { grid-template-columns: minmax(0, 1fr); }
+  .credential-section-title { margin-top: 40px; }
+  .award-text-card { min-height: 0; }
+}
