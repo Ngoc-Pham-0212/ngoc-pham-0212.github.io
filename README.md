@@ -16,7 +16,10 @@ Trang portfolio cá nhân tổng hợp các dự án phân tích nghiệp vụ, 
 ## Repository Structure
 ```text
 ├── index.html                    # Giao diện chính của portfolio
+├── style.css                     # Màu và effect cho web
 ├── PhamBaoNgoc_BA_Resume.pdf     # CV bản PDF (nếu có upload kèm)
 ├── images/
+│   └── Awards                    # Giải thường
+│   └── Certifications            # Chứng chỉ
 │   └── Avatar.jpg                # Ảnh đại diện
 └── README.md
