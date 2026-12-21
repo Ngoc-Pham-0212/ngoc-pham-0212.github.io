@@ -904,6 +904,7 @@ header.hero::after { display: none; }
   justify-content: center;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+  cursor: zoom-in;
   padding: 8px;
   background: linear-gradient(135deg, var(--blush-soft), #fffaf8);
   border-bottom: 1px solid var(--border);
@@ -927,8 +928,8 @@ header.hero::after { display: none; }
   color: white;
   font-size: .7rem;
   font-weight: 600;
-  opacity: 0;
-  transform: translateY(4px);
+  opacity: 1;
+  transform: translateY(0);
   transition: opacity .2s ease, transform .2s ease;
 }
 .credential-image-link:hover .image-open-hint,
@@ -956,6 +957,17 @@ header.hero::after { display: none; }
   line-height: 1.55;
 }
 .credential-card p strong { color: var(--text); }
+.case-pdf-link { margin-top: 12px !important; }
+.case-pdf-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--crimson);
+  font-size: .84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.case-pdf-link a:hover { color: var(--pink); text-decoration: underline; }
 .award-text-card {
   display: flex;
   flex-direction: column;
